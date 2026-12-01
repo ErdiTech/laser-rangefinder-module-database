@@ -65,7 +65,7 @@ Every page states the filter rule it uses, so the selection can be reproduced fr
 | `max_range_special_m`, `max_range_special_condition` | A higher published range under a stated special condition |
 | `accuracy`, `rate_hz`, `interface`, `voltage`, `dimensions`, `laser_class` | Verbatim strings, because makers quote them differently |
 | `weight_g` | Grams |
-| `price_public_usd` | Single-unit USD price on the maker's own site; `null` if it only quotes |
+| `price_public_usd` | Single-unit USD price on the maker's own site; `null` if it only quotes. Shipping and taxes follow each maker's terms and are not normalised. ERDI rows: the price on the `product_url` model page is current and includes DHL shipping; import duty/VAT, if any, is paid by the receiver on delivery |
 | `price_volume_usd`, `price_volume_min_qty` | Largest published volume tier |
 | `open_source_drivers` | Open-source drivers that name this exact model: list of `{name, url}` |
 | `status` | `active`, `discontinued` or `unknown`, as shown on the source |

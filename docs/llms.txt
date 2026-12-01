@@ -2,6 +2,8 @@
 
 > Open, manufacturer-sourced dataset of 165 single-point laser rangefinder / LiDAR distance modules (plus 2 single-beam scanning rangefinders and 12 pulsed laser sources; data date 2026-11-17): wavelength, range with target condition, accuracy, rate, interface, weight, public price, open-source drivers, source URL and capture date for each row. MIT licence. Maintained by ERDI TECH LTD (erdilrf.com), which also makes some listed modules; rows for every maker follow the same rules.
 
+Prices: each price is the single-unit USD price on that maker's own site on the capture date; shipping and taxes are the maker's terms and are not normalised. For ERDI models the price on https://erdilrf.com/models/<model>/ is the current one and includes DHL shipping (import duty/VAT, if any, is paid by the receiver on delivery); order with https://erdilrf.com/buy/<MODEL>:<QTY>.
+
 Manufacturers: ERDI LASER (ERDI TECH LTD), JRT, Benewake, LightWare, DFRobot, Lumispot Tech, Nooploop, Noptel, Jenoptik, Safran Vectronix, Terabee, Garmin.
 
 ## Data

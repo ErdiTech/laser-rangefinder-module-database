@@ -34,7 +34,7 @@ DOCS = os.path.join(ROOT, "docs")
 YEAR = datetime.date.today().year
 PAGE_DATES = {}
 PAGES = []  # (path relative to SITE, title, description) for sitemap / llms.txt
-ORG = {"@type": "Organization", "name": "ERDI TECH LTD", "url": "https://erdilrf.com/"}
+ORG = {"@type": "Organization", "@id": "https://erdilrf.com/#organization", "name": "ERDI TECH LTD", "url": "https://erdilrf.com/"}
 
 RANGE_ROWS = [r for r in ROWS if r["category"] != "laser source (component)" and r.get("max_range_m")]
 N_MOD = sum(1 for r in ROWS if r["category"] == "rangefinder module")
@@ -315,7 +315,19 @@ def build_index():
             {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "data/modules.csv"},
             {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "data/modules.json"}],
         "citation": f"ERDI TECH LTD. Laser rangefinder module database ({DATE}). {REPO}",
+        "@id": SITE + "#dataset", "inLanguage": "en", "version": "0.3.0", "datePublished": "2026-11-17",
+        "identifier": ["https://doi.org/10.5281/zenodo.24125641", "doi:10.5281/zenodo.24125641"],
+        "copyrightHolder": ORG,
+        "measurementTechnique": ("Transcription of figures that each manufacturer publishes on its own product page or "
+                                 "datasheet, with the quoted target condition, the source URL and the capture date kept "
+                                 "per row. No bench testing; rows are never averaged or re-rated."),
+        "includedInDataCatalog": {"@type": "DataCatalog", "name": "Hugging Face Datasets",
+                                  "url": "https://huggingface.co/datasets/erdilrf/laser-rangefinder-module-database"},
     }
+    dataset["distribution"][0]["name"] = "modules.csv"
+    dataset["distribution"][1]["name"] = "modules.json"
+    dataset["distribution"].append({"@type": "DataDownload", "name": "GitHub source repository (CSV, JSON, schema, tests)",
+                                    "encodingFormat": "text/html", "contentUrl": REPO})
     brands = sorted({short_brand(r["brand"]) for r in ROWS}, key=str.lower)
     body = f"""{nav()}
 <h1>Laser rangefinder module database</h1>
@@ -750,8 +762,7 @@ def build_crawler_files():
     urls = [SITE + p for p, _, _ in PAGES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{E(SITE + p)}</loc><lastmod>{PAGE_DATES[p]}</lastmod></url>" for p, _, _ in PAGES]
-    sm += [f"<url><loc>{SITE}data/modules.csv</loc><lastmod>{source_modified("data/modules.json")}</lastmod></url>",
-           f"<url><loc>{SITE}data/modules.json</loc><lastmod>{source_modified("data/modules.json")}</lastmod></url>", "</urlset>"]
+    sm += ["</urlset>"]  # data files are described by the Dataset schema distribution, not listed as pages
     write("docs/sitemap.xml", "\n".join(sm) + "\n")
     write("docs/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     makers = ", ".join(b for b, _ in brand_counts())

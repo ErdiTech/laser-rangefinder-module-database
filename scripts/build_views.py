@@ -536,7 +536,8 @@ GUIDES = [
                "Check how the flight stack will read the sensor: the driver column lists open-source drivers "
                "(ArduPilot, ROS 2, Arduino) that name the exact model; others need a companion computer or a custom "
                "driver using the manufacturer's protocol document."]},
-    {"slug": "eye-safe-1535nm", "title": "Eye-safe 1535 / 1550 nm laser rangefinder modules",
+    {"slug": "eye-safe-1535nm", "title": "1535 / 1550 nm laser rangefinder modules (1.5 µm eye-safe band)",
+     "extra": ("Laser class", lambda r: E(r.get("laser_class") or "not published")),
      "short": "eye-safe 1535 nm",
      "rule": "published wavelength 1400-1700 nm (in practice 1535 and 1550 nm Er:glass or fibre-laser based modules)",
      "filter": lambda r: wl_class(r) == "1535",
@@ -601,7 +602,7 @@ def build_guides():
         body = [nav(), f"<h1>{E(g['title'])}</h1>", lead,
                 "<h2>What to check</h2><ul>" + "".join(f"<li>{E(n)}</li>" for n in g["notes"]) + "</ul>",
                 f"<h2>Matching modules ({len(rows)})</h2>",
-                table(rows, cols=g.get("cols"), full_conditions=bool(g.get("cols")))]
+                table(rows, cols=g.get("cols"), full_conditions=bool(g.get("cols")), extra=g.get("extra"))]
         if g.get("second"):
             t2, f2 = g["second"]
             rows2 = sorted([r for r in RANGE_ROWS if f2(r)], key=lambda r: (r["price_public_usd"], -r["max_range_m"]))

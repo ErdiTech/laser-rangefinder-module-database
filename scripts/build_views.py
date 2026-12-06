@@ -26,6 +26,7 @@ from common import (FIELDS, REPO, ROOT, SITE, data_date, fmt_num, fmt_range, has
                     price_band, row_id, short_brand, wl_class)
 import site_chrome as UI  # noqa: E402  shared erditech.com navigation, footer and design system links
 import site_clean as SC  # noqa: E402  display-only cleanup of editor notes in spec cells
+import site_c  # noqa: E402  direction C (split) chrome applied to every generated page
 
 E = html.escape
 ROWS = load()
@@ -44,6 +45,7 @@ EXTRA = f"plus {N_SCAN} single-beam scanning rangefinders and {N_SRC} pulsed las
 
 
 def write(rel, text):
+    text = site_c.apply(rel, text, ROWS)
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8", newline="\n") as f:

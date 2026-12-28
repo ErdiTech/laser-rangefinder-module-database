@@ -181,6 +181,27 @@ If this project saved you time, you can buy the author a coffee in crypto. Thank
 Please send only the listed asset on the listed network — other tokens or networks may be lost.
 请按表中对应的网络转对应的币种，转错币种或网络可能无法找回。
 
+## AI Agent & MCP Server Integration (Claude Code / Cursor / Desktop)
+
+This repository ships a zero-dependency **Model Context Protocol (MCP)** JSON-RPC 2.0 server (`mcp_lrf_server.py`) plus a public OpenAPI 3.1 live tier-pricing matcher (`https://erdilrf.com/.well-known/openapi.json`):
+
+```json
+{
+  "mcpServers": {
+    "laser-rangefinder-selector": {
+      "command": "python",
+      "args": ["mcp_lrf_server.py"]
+    }
+  }
+}
+```
+
+Interactive web calculators backed by this dataset:
+- **Competitor BOM Cost-Reduction & Pinout Migration Calculator:** https://erdilrf.com/tools/bom-ripper/
+- **Beer-Lambert Atmospheric Extinction & 10% Albedo Real-Range Simulator:** https://erdilrf.com/tools/link-budget-calculator/
+- **Global 180+ Part-Number Cross-Reference Hub (9 Languages):** https://erdilrf.com/cross-reference/
+- **2027 OEM Sensor Migration Battlecards (12 Guides):** https://erdilrf.com/vs/
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Specification values remain the property of their manufacturers; this repository collects published figures with their source.

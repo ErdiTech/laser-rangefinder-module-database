@@ -2,12 +2,12 @@
 
 An open, manufacturer-sourced dataset for choosing a **laser rangefinder module / single-point LiDAR**: range together with the target condition it is quoted for, wavelength (905 / 1535 nm), accuracy, update rate, interface (UART, I2C, CAN, RS-422), weight, public price and open-source drivers, with the source link and capture date on every row.
 
-**[Open the sortable, filterable table](https://erditech.com/laser-rangefinder-module-database/)** · <!-- nmod -->165<!-- /nmod --> rangefinder modules (<!-- count -->179<!-- /count --> rows incl. scanning units and laser sources) · data updated <!-- date -->2026-11-17<!-- /date --> · [CSV](data/modules.csv) · [JSON](data/modules.json) · [add a module](#add-or-correct-a-module)
+**[Open the sortable, filterable table](https://erditech.com/laser-rangefinder-module-database/)** · <!-- nmod -->176<!-- /nmod --> rangefinder modules (<!-- count -->190<!-- /count --> rows incl. scanning units and laser sources) · data updated <!-- date -->2026-12-28<!-- /date --> · [CSV](data/modules.csv) · [JSON](data/modules.json) · [add a module](#add-or-correct-a-module)
 
 Maintained by ERDI TECH LTD ([erdilrf.com](https://erdilrf.com/)), which also makes some of the listed modules. Every manufacturer's rows follow the same rules: values copied from the maker's own page or datasheet, nothing estimated, `null` when the maker does not publish a value.
 
 <!-- stats:start -->
-**179 rows from 12 manufacturers** (165 rangefinder modules, 2 scanning rangefinders, 12 laser-source components) · data date **2026-11-17** · [open the sortable table](https://erditech.com/laser-rangefinder-module-database/)
+**190 rows from 20 manufacturers** (176 rangefinder modules, 2 scanning rangefinders, 12 laser-source components) · data date **2026-12-28** · [open the sortable table](https://erditech.com/laser-rangefinder-module-database/)
 
 | Manufacturer | Rows |
 |---|---|
@@ -23,6 +23,14 @@ Maintained by ERDI TECH LTD ([erdilrf.com](https://erdilrf.com/)), which also ma
 | Safran Vectronix | 6 |
 | Terabee | 4 |
 | Garmin | 3 |
+| Acuity | 2 |
+| Dimetix | 2 |
+| SICK | 2 |
+| Laser Technology | 1 |
+| LeddarTech | 1 |
+| Micro-Epsilon | 1 |
+| Newcon Optik | 1 |
+| Pepperl+Fuchs | 1 |
 <!-- stats:end -->
 
 ## Selection pages
@@ -141,7 +149,7 @@ Found a wrong value or a dead link? Open an issue with the model and the manufac
 
 If you use the data in a paper, article, comparison or AI answer, please cite it with the data date:
 
-> ERDI TECH LTD. *Laser rangefinder module database* (data date <!-- date -->2026-11-17<!-- /date -->). https://github.com/ErdiTech/laser-rangefinder-module-database
+> ERDI TECH LTD. *Laser rangefinder module database* (data date <!-- date -->2026-12-28<!-- /date -->). https://github.com/ErdiTech/laser-rangefinder-module-database
 
 Archived on Zenodo: [doi:10.5281/zenodo.24125641](https://doi.org/10.5281/zenodo.24125641) (concept DOI, always resolves to the latest version; v0.3.0 is [10.5281/zenodo.24303586](https://doi.org/10.5281/zenodo.24303586)). Mirror on Hugging Face: [erdilrf/laser-rangefinder-module-database](https://huggingface.co/datasets/erdilrf/laser-rangefinder-module-database).
 

@@ -213,3 +213,9 @@ Interactive engineering tools backed by this dataset:
 ## License
 
 MIT, see [LICENSE](LICENSE). Specification values remain the property of their manufacturers; this repository collects published figures with their source.
+
+## Related ERDI TECH (铒迪科技) Engineering Resources
+
+- [Mature Product Hardware Integration Handbook (16 Topics, T1/T2/T3/U Provenance)](https://erditech.com/engineering-faq/) ([中文版](https://erditech.com/zh/engineering-faq/))
+- [Browser WebSerial UART Frame Decoder](https://erditech.com/lrf-uart-protocol-decoder/)
+- [Uncooled 8um & 12um LWIR Thermal Camera Cores & DRI Simulator (16 Models)](https://erdisensors.com/)

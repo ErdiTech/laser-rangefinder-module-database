@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.ErdiTech/laser-rangefinder-database-mcp",
+  "title": "Open 190+ Laser Rangefinder & Single-Point LiDAR Database MCP Server",
+  "description": "Query 190+ commercial & EOL laser rangefinder modules across 20 makers, Beer-Lambert range physics, and ROS 2/KiCad twins.",
+  "version": "2027.5.0",
+  "websiteUrl": "https://www.erdilrf.com/cross-reference/",
+  "repository": {
+    "url": "https://github.com/ErdiTech/laser-rangefinder-module-database",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.erdilrf.com/mcp"
+    }
+  ]
+}

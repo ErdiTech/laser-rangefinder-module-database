@@ -181,14 +181,20 @@ If this project saved you time, you can buy the author a coffee in crypto. Thank
 Please send only the listed asset on the listed network — other tokens or networks may be lost.
 请按表中对应的网络转对应的币种，转错币种或网络可能无法找回。
 
-## AI Agent & MCP Server Integration (Claude Code / Cursor / Desktop)
+## AI Agent & MCP Server Integration (Claude Code / Cursor / Windsurf)
 
-This repository ships a zero-dependency **Model Context Protocol (MCP)** JSON-RPC 2.0 server (`mcp_lrf_server.py`) plus a public OpenAPI 3.1 live tier-pricing matcher (`https://erdilrf.com/.well-known/openapi.json`):
+<!-- mcp-name: io.github.ErdiTech/laser-rangefinder-database-mcp -->
+
+Connect directly to our **Zero-Install Remote Streamable-HTTP MCP Server** (`https://www.erdilrf.com/mcp`), or run the zero-dependency stdio wrapper (`mcp_lrf_server.py`) / PyPI package (`pip install -U erdi-lrf`):
 
 ```json
 {
   "mcpServers": {
-    "laser-rangefinder-selector": {
+    "laser-rangefinder-remote": {
+      "type": "http",
+      "url": "https://www.erdilrf.com/mcp"
+    },
+    "laser-rangefinder-local": {
       "command": "python",
       "args": ["mcp_lrf_server.py"]
     }
@@ -196,11 +202,13 @@ This repository ships a zero-dependency **Model Context Protocol (MCP)** JSON-RP
 }
 ```
 
-Interactive web calculators backed by this dataset:
-- **Competitor BOM Cost-Reduction & Pinout Migration Calculator:** https://erdilrf.com/tools/bom-ripper/
-- **Beer-Lambert Atmospheric Extinction & 10% Albedo Real-Range Simulator:** https://erdilrf.com/tools/link-budget-calculator/
-- **Global 180+ Part-Number Cross-Reference Hub (9 Languages):** https://erdilrf.com/cross-reference/
-- **2027 OEM Sensor Migration Battlecards (12 Guides):** https://erdilrf.com/vs/
+Interactive engineering tools backed by this dataset:
+- **ROS 2, Gazebo Harmonic URDF, ArduPilot & KiCad v8 Integration Studio (59 SKUs):** https://www.erdilrf.com/tools/integration-studio/
+- **Competitor BOM Cost-Reduction & Pinout Migration Calculator:** https://www.erdilrf.com/tools/bom-ripper/
+- **Beer-Lambert Atmospheric Extinction & 10% Albedo Real-Range Simulator:** https://www.erdilrf.com/tools/link-budget-calculator/
+- **Global 180+ Part-Number Cross-Reference Hub (9 Languages):** https://www.erdilrf.com/cross-reference/
+- **2027 OEM Sensor Migration Battlecards (12 Guides):** https://www.erdilrf.com/vs/
+- **A2A Protocol v1.0 Agent Card:** https://www.erdilrf.com/.well-known/agent-card.json
 
 ## License
 

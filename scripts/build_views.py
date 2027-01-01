@@ -152,6 +152,12 @@ def page(rel, title, desc, body, jsonld, extra_head=""):
         desc = f"{YEAR}: {desc}"
         body = re.sub(r"(<h1[^>]*>)(.*?)(</h1>)",
                       lambda m: f"{m[1]}{m[2]} ({YEAR}){m[3]}", body, count=1)
+        note = {
+            "guides": "Shortlists exclude discontinued modules and records whose source links failed the January check. Check the target reflectivity beside each range before comparing two rows.",
+            "alternatives": "An older reference model may be discontinued. Replacement lists exclude discontinued records and sources we could not open. Compare the connector and supply voltage before reusing a cable.",
+            "compare": "Two ranges measured on different targets do not show which sensor reads farther on yours. Match the target and light conditions first. Historical records stay in the dataset."
+        }[rel.split("/")[0]]
+        body = body.replace("</h1>", '</h1><p class="muted">' + note + '</p>', 1)
     stamp = datetime.date.fromisoformat(modified).strftime("%b %Y")
     body = re.sub(r"(</h1>)", rf'\1<p class="muted">Updated: {stamp}</p>', body, count=1)
     jsonld = [dict(j, dateModified=modified) if j.get("@type") in
@@ -163,7 +169,6 @@ def page(rel, title, desc, body, jsonld, extra_head=""):
     img, img_m, fx = UI.HEROES.get(section, UI.HEROES[""])
     m = re.search(r"<h1[^>]*>(.*?)</h1>(<p class=\"muted\">Updated: [^<]*</p>)?", body, re.S)
     h1_html = m.group(1) if m else E(title)
-    h1_html = re.sub(r"\s*\(20\d\d\)\s*$", "", h1_html)   # the year lives in the Updated chip, not the headline
     stamp_html = m.group(2) or "" if m else ""
     if m:
         body = body.replace(m.group(0), "", 1)
@@ -394,13 +399,22 @@ HOT = [  # (model regex, brand prefix)
 ]
 
 
+# Source review 2027-01-02. A failed fetch is not evidence of discontinuation.
+# Keep captured specifications in the database, out of current shortlists.
+PENDING_SOURCE_RECHECK = ('AR3000', 'DAE-10-050', 'DPE-10-500', 'ELRF-E16 (Micro 5KM class)', 'TeraRanger Evo 15m', 'TeraRanger Evo 3m', 'TeraRanger Evo 40m', 'TeraRanger Evo 60m', 'TruSense S200', 'optoNCDT ILR2250-100')
+
+
+def eligible(row):
+    return row["status"] != "discontinued" and row["model"] not in PENDING_SOURCE_RECHECK
+
+
 def similar(x, rows, lo=0.5, hi=2.5):
     R = x["max_range_m"]
     W = x.get("weight_g")
     xt = set(iface_tags(x))
     out = []
     for r in rows:
-        if r is x or r["category"] != "rangefinder module" or r["status"] == "discontinued":
+        if r is x or r["category"] != "rangefinder module" or not eligible(r):
             continue
         rr = r["max_range_m"]
         if not (lo * R <= rr <= hi * R):
@@ -441,7 +455,7 @@ def build_alternatives():
         if x.get("price_public_usd"):
             cheaper_longer = sorted(
                 [r for r in RANGE_ROWS if r is not x and r["category"] == "rangefinder module"
-                 and r["status"] != "discontinued" and r.get("price_public_usd") is not None
+                 and eligible(r) and r.get("price_public_usd") is not None
                  and r["price_public_usd"] <= x["price_public_usd"] and r["max_range_m"] > 2.5 * x["max_range_m"]],
                 key=lambda r: (r["max_range_m"], r["price_public_usd"]))
         ifs = "/".join(iface_tags(x)) or "not stated"
@@ -592,7 +606,7 @@ GUIDES = [
 def build_guides():
     links = []
     for g in GUIDES:
-        rows = sorted([r for r in RANGE_ROWS if r["category"] != "laser source (component)" and g["filter"](r)],
+        rows = sorted([r for r in RANGE_ROWS if eligible(r) and r["category"] != "laser source (component)" and g["filter"](r)],
                       key=g["sort"])
         rel = f"guides/{g['slug']}/"
         makers = sorted({short_brand(r["brand"]) for r in rows}, key=str.lower)
@@ -605,7 +619,7 @@ def build_guides():
                 table(rows, cols=g.get("cols"), full_conditions=bool(g.get("cols")), extra=g.get("extra"))]
         if g.get("second"):
             t2, f2 = g["second"]
-            rows2 = sorted([r for r in RANGE_ROWS if f2(r)], key=lambda r: (r["price_public_usd"], -r["max_range_m"]))
+            rows2 = sorted([r for r in RANGE_ROWS if eligible(r) and f2(r)], key=lambda r: (r["price_public_usd"], -r["max_range_m"]))
             body += [f"<h2>{E(t2)} ({len(rows2)})</h2>", table(rows2)]
         shows_price = "usd" in (g.get("cols") or [c[0] for c in COLS])
         desc = (f"{len(rows)} modules matching: {g['rule']}. Manufacturer-sourced specs, "
@@ -662,7 +676,7 @@ def build_wavelength():
                f"<td class=n>{len(v['1535']) or ''}</td>"
                f"<td class=n>{fmt_range(max((r['max_range_m'] for r in v['1535']), default=None))}</td></tr>")
     t2 += "</tbody></table></div>"
-    around1k = sorted([r for r in RANGE_ROWS if 800 <= r["max_range_m"] <= 3000 and wl_class(r) in ("905", "1535")],
+    around1k = sorted([r for r in RANGE_ROWS if eligible(r) and 800 <= r["max_range_m"] <= 3000 and wl_class(r) in ("905", "1535")],
                       key=lambda r: (wl_class(r), r["max_range_m"], r.get("weight_g") or 1e9))
     def wspan(rows):
         w = sorted(r["weight_g"] for r in rows if r.get("weight_g"))
@@ -728,7 +742,7 @@ def build_drone_classes():
              "</ul>"]
     allrows = []
     for title, sub, f, key in classes:
-        rows = sorted([r for r in RANGE_ROWS if f(r)], key=key)
+        rows = sorted([r for r in RANGE_ROWS if eligible(r) and f(r)], key=key)
         allrows += rows
         body += [f"<h2>{E(title)} ({len(rows)})</h2><p class=muted>{E(sub)}; weight limit as stated in the "
                  "rule, current products only.</p>", table(rows)]
@@ -744,10 +758,10 @@ def build_drone_classes():
 def build_best():
     groups = [
         ("Lightweight modules with published weight", sorted(
-            [r for r in RANGE_ROWS if r["category"] == "rangefinder module" and r.get("weight_g")],
+            [r for r in RANGE_ROWS if eligible(r) and r["category"] == "rangefinder module" and r.get("weight_g")],
             key=lambda r: (r["weight_g"], name(r)))[:5]),
         ("Modules with linked open-source drivers", sorted(
-            [r for r in RANGE_ROWS if r["category"] == "rangefinder module" and has_driver(r)],
+            [r for r in RANGE_ROWS if eligible(r) and r["category"] == "rangefinder module" and has_driver(r)],
             key=name)[:5]),
     ]
     body = [nav(), "<h1>Best laser rangefinder modules by application</h1>",

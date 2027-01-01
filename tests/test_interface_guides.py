@@ -9,11 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize("slug,count", [
-    ("can-bus-rangefinder-modules", 13),
+    ("can-bus-rangefinder-modules", 12),
     ("i2c-rangefinder-modules", 37),
 ])
 def test_interface_guides_preserve_source_conditions_and_omit_prices(slug, count):
     page = (ROOT / "docs" / "guides" / slug / "index.html").read_text()
+    assert "ELRF-E16 (Micro 5KM class)" not in page  # Source unavailable in the January review
     assert f"Matching modules ({count})" in page
     assert "USD (1 pc)" not in page
     assert "Request price" in page
